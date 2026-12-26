@@ -12,8 +12,8 @@ append scripts
     var pubService = !{pubService || false}
     var leagueId = "#{leagueId}"
 
-  script(src="/javascripts/lvl-uuid.js?v=" + assetVersion)
-  script(src="/javascripts/pathFinder.js?v=" + assetVersion)
+  script(src=assetPath("/javascripts/lvl-uuid.js"))
+  script(src=assetPath("/javascripts/pathFinder.js"))
   //script(src="/components/bootstrap-fileinput/js/plugins/piexif.min.js?v=" + assetVersion)
   //script(src="/components/bootstrap-fileinput/js/plugins/sortable.min.js?v=" + assetVersion)
   //script(src="/components/bootstrap-fileinput/js/plugins/purify.min.js?v=" + assetVersion)
@@ -21,13 +21,13 @@ append scripts
   script(src="/components/bootstrap-fileinput/themes/fa5/theme.min.js?v=" + assetVersion)
   script(src="/components/bootstrap-fileinput/js/locales/ja.js?v=" + assetVersion)
   script(src="/components/html2canvas/index.js?v=" + assetVersion)
-  script(src="/javascripts/admin/mapEditor/line_2026E.js?v=" + assetVersion)
+  script(src=assetPath("/javascripts/admin/mapEditor/line_2026E.js"))
 
 block page_css
-  link(href="/stylesheets/fredrik.css?v=" + assetVersion rel="stylesheet")
+  link(href=assetPath("/stylesheets/fredrik.css") rel="stylesheet")
   link(href="/components/bootstrap-fileinput/css/fileinput.min.css?v=" + assetVersion rel="stylesheet")
-  link(href="/stylesheets/admin/mapEditor/maze_modern.css?v=" + assetVersion rel="stylesheet")
-  link(href="/stylesheets/admin/mapEditor/line_modern.css?v=" + assetVersion rel="stylesheet")
+  link(href=assetPath("/stylesheets/admin/mapEditor/maze_modern.css") rel="stylesheet")
+  link(href=assetPath("/stylesheets/admin/mapEditor/line_modern.css") rel="stylesheet")
 
 block hero_breadcrumb
   a.breadcrumb-item(ng-click="go('/home')")

@@ -1,6 +1,8 @@
 services:
   app:
-    command: npx nodemon server.js --ignore node_modules --ignore public/components
+    build:
+      target: development
+    command: npm run dev
     volumes:
       - .:/opt/rcj-cms
       - app_node_modules:/opt/rcj-cms/node_modules

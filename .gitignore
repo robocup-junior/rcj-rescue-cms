@@ -69,3 +69,9 @@ tmp/course/
 # Playwright (e2e)
 /test-results/
 /playwright-report/
+
+# Fingerprinted browser builds (the manifest is published only after a successful build)
+/.build/
+/dist/
+/public/javascripts/**/*.built.js
+/public/stylesheets/**/*.built.css

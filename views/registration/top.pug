@@ -10,7 +10,7 @@ append scripts
     var competitionId = "#{id}"
     var leagueId = "#{leagueId}"
   script(src='/components/angular-toastr/dist/angular-toastr.tpls.min.js?v=' + assetVersion)
-  script(src='/javascripts/registration/top.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/registration/top.js'))
 
 block hero_breadcrumb
   a.breadcrumb-item(ng-click="go('/home')")

@@ -8,7 +8,7 @@ append scripts
   script.
     var competitionId = "#{id}"
     var survId = "#{survId}"
-  script(src="/javascripts/survey/edit.js?v=" + assetVersion)
+  script(src=assetPath("/javascripts/survey/edit.js"))
   script(src='/components/quill-dist/index.js?v=' + assetVersion)
   script(src='/components/ngQuill/src/ng-quill.js?v=' + assetVersion)
   script(src='/components/quill-image-resize-module/image-resize.min.js?v=' + assetVersion)

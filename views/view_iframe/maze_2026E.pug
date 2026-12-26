@@ -5,39 +5,12 @@ html(ng-app="ddApp")
       var runId = "#{id}"
       var timeIncrement = true;
     include ../includes/common_component
-    script(src="/javascripts/sign/maze_2026E.js?v=" + assetVersion)
-    script.
-      document.cookie = 'sRotate=0';
-      function tile_size() {
-        $(function () {
-            try {
-                var mapTable = $('#mapTable');
-                let bottomBox = $('#bottomBox')
+    script(src=assetPath("/javascripts/sign/maze_2026E.js"))
+    script(src=assetPath("/javascripts/view_iframe/maze_layout.js"))
+    script(src=assetPath("/javascripts/translate_config.js"))
+    link(href=assetPath("/stylesheets/fredrik.css") rel="stylesheet")
 
-                let areaTopLeftX = document.getElementById("mapTopLeft").getBoundingClientRect().left + window.pageXOffset;
-                let areaTopLeftY = document.getElementById("mapTopLeft").getBoundingClientRect().top + window.pageYOffset;
-
-                let scaleX = (window.innerWidth - areaTopLeftX - 10) / mapTable.width();
-                let scaleY = (window.innerHeight - areaTopLeftY - bottomBox.outerHeight(true) - 10) / mapTable.height();
-                let scale = Math.min(scaleX, scaleY);
-
-                if (scaleX > scaleY) {
-                    $('#wrapTile').css('transform-origin', 'top center');
-                } else {
-                    $('#wrapTile').css('transform-origin', 'top left');
-                }
-
-                $('#wrapTile').css('transform', `scale(${scale})`);
-                $('.tilearea').css('height', mapTable.height() * scale + 10);
-            } catch (e) {
-                setTimeout("tile_size()", 500);
-            }
-        });
-      }
-    script(src="/javascripts/translate_config.js?v=" + assetVersion)
-    link(href="/stylesheets/fredrik.css?v=" + assetVersion rel="stylesheet")
-
-    link(href="/stylesheets/maze.css?v=" + assetVersion rel="stylesheet")
+    link(href=assetPath("/stylesheets/maze.css") rel="stylesheet")
 
     meta(name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0")
 

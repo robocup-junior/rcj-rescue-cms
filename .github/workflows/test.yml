@@ -5,6 +5,102 @@ on:
   pull_request:
 
 jobs:
+  image:
+    runs-on: ubuntu-24.04
+    services:
+      mongo:
+        image: mongo:6
+        ports:
+          - 27017:27017
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      - name: Build production image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: runtime
+          load: true
+          tags: rcj-cms:test
+          cache-from: type=gha,scope=test-image
+          cache-to: type=gha,scope=test-image,mode=max
+      - name: Check production contents and native modules
+        run: |
+          docker run --rm --entrypoint node rcj-cms:test -e '
+            const assert = require("node:assert/strict");
+            const fs = require("node:fs");
+            assert.notEqual(process.getuid(), 0);
+            for (const dir of ["src", "test", "e2e", "tools", "db", ".build", "node_modules/typescript", "node_modules/esbuild", "node_modules/nodemon"]) {
+              assert.equal(fs.existsSync(dir), false, dir);
+            }
+            assert.equal(fs.readFileSync("process.env", "utf8"), "");
+            assert.ok(fs.existsSync("config/assets-manifest.json"));
+            require("@napi-rs/canvas");
+            const PDFDocument = require("pdfkit");
+            const doc = new PDFDocument();
+            assert.equal(require("./helper/pdfFont").applyFont(doc, "日本語"), true);
+            doc.on("data", () => {});
+            doc.text("日本語");
+            doc.end();
+          '
+      - name: Start production image
+        run: |
+          docker run -d --name rcj-cms-smoke --network host \
+            -e DB_CONNECT_STR=mongodb://127.0.0.1:27017/image-smoke \
+            -e REDIS_HOST=127.0.0.1 -e REDIS_PORT=6379 -e QUEUE_PREFIX=image-smoke \
+            -e WEB_HOSTPORT=3101 -e PROCESS_NUM=1 -e SESSION_SECRET=image-smoke-only \
+            -e dUsername=smoke -e dPassword=smoke-password -e dAdmin=true -e dSDAdmin=true \
+            -e MAIN_LOG_LVL=ERROR -e LOGIN_FAILURES_MAX=100 rcj-cms:test
+      - name: Check production startup, login and browser assets
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          (async () => {
+            const base = 'http://127.0.0.1:3101';
+            let html;
+            for (let i = 0; i < 120; i++) {
+              try {
+                const response = await fetch(base + '/home');
+                if (response.ok) { html = await response.text(); break; }
+              } catch {}
+              await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            assert.ok(html, 'server starts');
+            const asset = html.match(/(?:src|href)="([^"]+\.[a-f0-9]{20}\.built\.(?:js|css))"/);
+            assert.ok(asset, 'HTML references fingerprinted assets');
+            const script = await fetch(base + asset[1]);
+            assert.equal(script.status, 200);
+            assert.match(script.headers.get('cache-control'), /immutable/);
+            let login;
+            // The initial user's asynchronous save may finish after the HTTP server starts.
+            for (let i = 0; i < 20; i++) {
+              login = await fetch(base + '/api/auth/login', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: 'smoke', password: 'smoke-password' }),
+              });
+              if (login.ok) break;
+              await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            assert.equal(login.status, 200);
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
+      - name: Show production logs
+        if: failure()
+        run: docker logs rcj-cms-smoke
+      - name: Stop production image
+        if: always()
+        run: docker rm -f rcj-cms-smoke || true
+
   test:
     # MongoDB 6.0 (used by the integration tests) has no Ubuntu 24.04 build
     runs-on: ubuntu-22.04
@@ -49,7 +145,7 @@ jobs:
         run: npm ci --ignore-scripts
       # Front-end components are served from public/components
       - name: Install front-end components
-        run: npx --yes bower@1.8.14 install
+        run: npm run bower:install
       - name: Cache MongoDB binary
         uses: actions/cache@v6
         with:

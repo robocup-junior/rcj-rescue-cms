@@ -8,10 +8,10 @@ block vars
 append scripts
   script.
     var mode = "#{mode}"
-  script(src='/javascripts/scanner.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/scanner.js'))
 
 block page_css
-  link(href='/stylesheets/scanner_modern.css?v=' + assetVersion, rel='stylesheet')
+  link(href=assetPath('/stylesheets/scanner_modern.css'), rel='stylesheet')
   style.
     html { scroll-behavior: auto !important; }
     .maps-hero.ng-hide { display: none !important; }

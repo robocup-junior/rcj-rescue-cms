@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "ESNext",
+    "rootDir": "src",
+    "outDir": ".build/ts",
+    "strict": true,
+    "noEmitOnError": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": [
+      "angular",
+      "jquery",
+      "angular-translate",
+      "angular-cookies",
+      "angular-ui-bootstrap",
+      "ng-file-upload",
+      "jqueryui"
+    ],
+    "lib": [
+      "ES2019",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "allowUmdGlobalAccess": true,
+    "skipLibCheck": true,
+    "downlevelIteration": true,
+    "moduleResolution": "node"
+  },
+  "include": [
+    "src/public/**/*.ts"
+  ],
+  "exclude": []
+}

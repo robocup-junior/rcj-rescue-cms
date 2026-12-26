@@ -5,14 +5,14 @@ html(ng-app="ddApp")
       var runId = "#{id}"
 
     include ../../includes/common_component
-    script(src="/javascripts/cognitive_target.js?v=" + assetVersion)
-    script(src="/javascripts/manual/maze_2026.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/cognitive_target.js"))
+    script(src=assetPath("/javascripts/manual/maze_2026.js"))
 
-    script(src="/javascripts/translate_config.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/translate_config.js"))
     script(src='/components/lightbox2/dist/js/lightbox.min.js?v=' + assetVersion)
 
     link(rel='stylesheet',href='/components/lightbox2/dist/css/lightbox.min.css?v=' + assetVersion)
-    link(href="/stylesheets/fredrik.css?v=" + assetVersion rel="stylesheet")
+    link(href=assetPath("/stylesheets/fredrik.css") rel="stylesheet")
 
     style.
         :root {

@@ -5,11 +5,11 @@ block vars
   - var ngAppDef = 'TilesetAdmin'
 
 append scripts
-  script(src="/javascripts/lvl-uuid.js?v=" + assetVersion)
+  script(src=assetPath("/javascripts/lvl-uuid.js"))
   script(src="/components/bootstrap-fileinput/js/fileinput.min.js?v=" + assetVersion)
   script(src="/components/bootstrap-fileinput/themes/fa5/theme.min.js?v=" + assetVersion)
   script(src="/components/bootstrap-fileinput/js/locales/ja.js?v=" + assetVersion)
-  script(src='/javascripts/tileset_admin.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/tileset_admin.js'))
 
 append css
   link(href="/components/bootstrap-fileinput/css/fileinput.min.css?v=" + assetVersion rel="stylesheet")

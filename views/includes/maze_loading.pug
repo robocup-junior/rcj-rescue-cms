@@ -29,24 +29,4 @@
       span
       span
       span
-script.
-  (function () {
-    var loading = document.querySelector('.rv-loading');
-    var tracks = JSON.parse(loading.dataset.tracks);
-    var index = Number(loading.dataset.track);
-    var under = loading.querySelector('.rv-loading-under');
-    var route = loading.querySelector('.rv-loading-route');
-    var walls = loading.querySelector('.rv-loading-walls');
-    var trail = loading.querySelector('.rv-loading-trail');
-    var robot = loading.querySelector('.rv-loading-robot');
-    // At the end of a drive through the maze, where the robot has faded out: the next maze
-    trail.addEventListener('animationiteration', function () {
-      index = (index + 1) % tracks.length;
-      var track = tracks[index];
-      under.innerHTML = track.under;
-      route.setAttribute('d', track.route);
-      walls.setAttribute('d', track.walls);
-      trail.setAttribute('d', track.route);
-      robot.style.offsetPath = "path('" + track.route + "')";
-    });
-  })();
+script(src=assetPath("/javascripts/loading/maze.js"))

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "lib": [
+      "ES2019",
+      "DOM",
+      "DOM.Iterable"
+    ]
+  },
+  "include": [
+    "playwright.config.ts",
+    "src/types/**/*.d.ts"
+  ],
+  "exclude": []
+}

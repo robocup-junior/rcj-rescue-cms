@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/test/**/*.ts",
+    "src/e2e/**/*.ts",
+    "src/types/**/*.d.ts",
+    "src/shared/browserAlgorithms.d.ts"
+  ],
+  "exclude": [],
+  "compilerOptions": {
+    "lib": [
+      "ES2019",
+      "DOM",
+      "DOM.Iterable"
+    ]
+  }
+}

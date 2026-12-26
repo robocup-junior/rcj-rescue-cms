@@ -5,11 +5,11 @@ block vars
   - var ngAppDef = 'AD'
 
 append scripts
-  script(src='/javascripts/access_denied.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/access_denied.js'))
 
 append css
-  link(href="/stylesheets/fonts.css?v=" + assetVersion rel="stylesheet")
-  link(rel='stylesheet', href='/stylesheets/error_premium.css?v=' + assetVersion)
+  link(href=assetPath("/stylesheets/fonts.css") rel="stylesheet")
+  link(rel='stylesheet', href=assetPath('/stylesheets/error_premium.css'))
 
 block bread
 

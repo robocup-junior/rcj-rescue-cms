@@ -12,7 +12,7 @@ append scripts
     var authId = "#{authId}"
     var token = "#{token}"
   script(src='/components/angular-toastr/dist/angular-toastr.tpls.min.js?v=' + assetVersion)
-  script(src='/javascripts/registration/form.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/registration/form.js'))
 
 block hero_breadcrumb
   a.breadcrumb-item(ng-click="go('/home')")

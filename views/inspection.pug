@@ -8,14 +8,14 @@ append scripts
   script.
     var competitionId = "#{competition}"
     var teamId = "#{team}"
-  script(src='/javascripts/inspection.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/inspection.js'))
   script(src='/components/ng-file-upload/ng-file-upload-all.min.js?v=' + assetVersion)
   script(src='/components/lightbox2/dist/js/lightbox.min.js?v=' + assetVersion)
-  script(src='/javascripts/jquery.slideToUnlock.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/jquery.slideToUnlock.js'))
 
 block page_css
   link(rel='stylesheet', href='/components/lightbox2/dist/css/lightbox.min.css?v=' + assetVersion)
-  link(rel='stylesheet', href='/stylesheets/slideToUnlock.css?v=' + assetVersion)
+  link(rel='stylesheet', href=assetPath('/stylesheets/slideToUnlock.css'))
   style.
     .inspection-status { display:inline-flex; align-items:center; gap:0.5rem; margin-top:0.75rem; padding:0.35rem 0.9rem; border-radius:2rem; font-size:0.85rem; font-weight:700; }
     .inspection-status.done { background:rgba(16,185,129,0.18); color:#6ee7b7; }

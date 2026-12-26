@@ -5,7 +5,7 @@ block vars
   - var ngAppDef = 'login'
 
 append scripts
-  script(src='/javascripts/login.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/login.js'))
 
 block location
     a.breadcrumb-item(ng-click="go('/home')") Home

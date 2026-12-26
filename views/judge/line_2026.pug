@@ -7,19 +7,19 @@ html(ng-app="ddApp")
 
     include ../includes/common_component
 
-    script(src="/javascripts/judge/history_guard.js?v=" + assetVersion)
-    script(src="/javascripts/judge/timer_keeper.js?v=" + assetVersion)
-    script(src="/javascripts/judge/line_2026.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/judge/history_guard.js"))
+    script(src=assetPath("/javascripts/judge/timer_keeper.js"))
+    script(src=assetPath("/javascripts/judge/line_2026.js"))
 
-    script(src="/javascripts/deflate.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/deflate.js"))
     script(src="/components/jquery-qrcode/jquery.qrcode.min.js?v=" + assetVersion)
-    script(src="/javascripts/makeQR.js?v=" + assetVersion)
-    script(src="/javascripts/translate_config.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/makeQR.js"))
+    script(src=assetPath("/javascripts/translate_config.js"))
     script(src='/components/lightbox2/dist/js/lightbox.min.js?v=' + assetVersion)
 
     link(rel='stylesheet',href='/components/lightbox2/dist/css/lightbox.min.css?v=' + assetVersion)
-    link(href="/stylesheets/fredrik.css?v=" + assetVersion rel="stylesheet")
-    link(href="/stylesheets/line_view.css?v=" + assetVersion rel="stylesheet")
+    link(href=assetPath("/stylesheets/fredrik.css") rel="stylesheet")
+    link(href=assetPath("/stylesheets/line_view.css") rel="stylesheet")
 
     meta(name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0")
 
@@ -381,4 +381,4 @@ html(ng-app="ddApp")
               |  
               i.fas.fa-arrow-right
 
-    script(src="/javascripts/line_view.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/line_view.js"))

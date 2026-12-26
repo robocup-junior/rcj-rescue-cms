@@ -1,31 +1,36 @@
-FROM node:24-alpine
-
-# Runtime packages
-#   ffmpeg: video handling in documents
-#   git: used by bower to fetch front-end components
-#   font-noto-cjk, font-noto: fonts for PDFs (helper/pdfFont.js)
-#     font-noto-cjk: Japanese, Chinese, Korean, Latin-1, Greek, Cyrillic
-#     font-noto: the rest of Latin (Polish, Czech, Turkish, Vietnamese, ...), accented Greek
-RUN apk add --no-cache \
-    ffmpeg \
-    git \
-    zip \
-    unzip \
-    font-noto-cjk \
-    font-noto
-
+# syntax=docker/dockerfile:1
+FROM node:24-alpine AS production-dependencies
 WORKDIR /opt/rcj-cms
-
-# Dependencies first, so this layer is reused until the package files change
-COPY package.json package-lock.json bower.json .bowerrc ./
-RUN apk add --no-cache --virtual .build-deps python3 make g++ \
+COPY package.json package-lock.json ./
+RUN apk add --no-cache --virtual .native-build python3 make g++ \
  && npm ci --omit=dev \
- && npx --yes bower@1.8.14 install --allow-root \
  && npm cache clean --force \
- && apk del .build-deps
+ && apk del .native-build
 
+FROM node:24-alpine AS build
+WORKDIR /opt/rcj-cms
+# git is needed only to resolve the existing Bower dependencies.
+RUN apk add --no-cache git
+COPY package.json package-lock.json bower.json .bowerrc ./
+RUN npm ci --ignore-scripts \
+ && npm run bower:install
 COPY . .
-RUN mkdir -p logs documents
+RUN npm run build
 
-CMD ["npm", "run", "start"]
+# The compose development override mounts sources into this stage and watches them.
+FROM build AS development
+CMD ["npm", "run", "dev"]
+
+FROM node:24-alpine AS runtime
+ENV NODE_ENV=production WEB_HOSTPORT=3000 PROCESS_NUM=1
+WORKDIR /opt/rcj-cms
+# Runtime tools for uploads, archives and PDF fonts. No git, compiler or frontend tooling.
+RUN apk add --no-cache ffmpeg zip unzip font-noto-cjk font-noto
+COPY --from=production-dependencies /opt/rcj-cms/node_modules ./node_modules
+COPY --from=build /opt/rcj-cms/dist/ ./
+RUN mkdir -p logs documents cabinet survey backup backupTmp mailAttachment tmp public/signage_content public/signage \
+ && chown -R node:node logs documents cabinet survey backup backupTmp mailAttachment tmp public/signage_content public/signage templates
+USER node
 EXPOSE 3000
+# Run Node directly so it receives container signals without an npm parent process.
+CMD ["node", "server.js"]

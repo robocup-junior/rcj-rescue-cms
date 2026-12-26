@@ -7,7 +7,7 @@ block vars
 append scripts
   script.
     var kind = "#{kind}"
-  script(src='/javascripts/mail_templates.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/mail_templates.js'))
 
 block hero_breadcrumb
   a.breadcrumb-item(ng-click="go('/home')")

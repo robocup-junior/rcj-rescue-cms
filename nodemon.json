@@ -1,0 +1,17 @@
+{
+  "watch": [
+    "src",
+    "views",
+    "public/javascripts",
+    "public/stylesheets",
+    "leagues.json"
+  ],
+  "ext": "ts,js,json,pug,css",
+  "ignore": [
+    "dist/**",
+    ".build/**",
+    "**/*.built.js",
+    "**/*.built.css"
+  ],
+  "exec": "npm run build && npm start"
+}

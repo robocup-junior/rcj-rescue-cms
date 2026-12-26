@@ -5,17 +5,11 @@ block vars
   - var ngAppDef = 'Home'
 
 append scripts
-  script(src='/javascripts/home.js?v=' + assetVersion)
-  script.
-    navigator.serviceWorker.getRegistrations().then(function(registrations) {
-      for(let registration of registrations) {
-        registration.unregister()
-      } 
-    })
-
+  script(src=assetPath('/javascripts/home.js'))
+  script(src=assetPath("/javascripts/legacy_service_worker.js"))
 append css
-  link(href="/stylesheets/fonts.css?v=" + assetVersion rel="stylesheet")
-  link(rel='stylesheet', href='/stylesheets/home_premium.css?v=' + assetVersion)
+  link(href=assetPath("/stylesheets/fonts.css") rel="stylesheet")
+  link(rel='stylesheet', href=assetPath('/stylesheets/home_premium.css'))
 
 block bread
   // Breadcrumbs removed as requested

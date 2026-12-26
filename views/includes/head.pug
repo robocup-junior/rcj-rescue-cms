@@ -3,7 +3,7 @@ head
     title RoboCupJunior CMS
 
     include ./common_component
-    script(src="/javascripts/translate_config.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/translate_config.js"))
 
     meta(name='viewport', content='width=device-width, initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no')
     meta(name="apple-mobile-web-app-capable" content="yes")
@@ -20,25 +20,7 @@ head
     link(rel='icon', type='image/png', sizes='32x32', href='/images/favicon-32.png')
     link(rel='icon', type='image/png', sizes='128x128', href='/images/favicon-128.png')
     link(rel='manifest', href='/manifest.json')
-    link(href="/stylesheets/fonts.css?v=" + assetVersion rel="stylesheet")
+    link(href=assetPath("/stylesheets/fonts.css") rel="stylesheet")
 
     
-    script.
-      currentWidth = -1;
-      $(window).on('load resize', function(){
-      if (currentWidth == window.innerWidth) {
-      return;
-      }
-      currentWidth = window.innerWidth;
-      var height = $('.navbar').height();
-      $('body').css('padding-top',height+13);
-      });
-      
-      let lastTouch = 0;
-      document.addEventListener('touchend', event => {
-      const now = window.performance.now();
-      if (now - lastTouch <= 500) {
-      event.preventDefault();
-      }
-      lastTouch = now;
-      }, true);
+    script(src=assetPath("/javascripts/layout.js"))

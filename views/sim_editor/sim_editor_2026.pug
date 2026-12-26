@@ -6,11 +6,11 @@ append vars
 
 block editor_script
   //- World export and room checks
-  script(src="/javascripts/sim_editor/sim_world_2026.js?v=" + assetVersion)
-  script(src="/javascripts/sim_editor/sim_room4_world_2026.js?v=" + assetVersion)
-  script(src="/javascripts/cognitive_target.js?v=" + assetVersion)
-  script(src="/javascripts/sim_editor/sim_editor.2026.js?v=" + assetVersion)
-  script(src="/javascripts/sim_editor/rotation_dial.js?v=" + assetVersion)
+  script(src=assetPath("/javascripts/sim_editor/sim_world_2026.js"))
+  script(src=assetPath("/javascripts/sim_editor/sim_room4_world_2026.js"))
+  script(src=assetPath("/javascripts/cognitive_target.js"))
+  script(src=assetPath("/javascripts/sim_editor/sim_editor.2026.js"))
+  script(src=assetPath("/javascripts/sim_editor/rotation_dial.js"))
 
 block editor_notice
   a.sim-beta-link(href='https://world.erebus.rcj.cloud/')

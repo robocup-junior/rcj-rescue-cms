@@ -9,12 +9,12 @@ append scripts
     var competitionId = "#{competitionId}"
     var leagueId = "#{leagueId}"
 
-  script(src='/javascripts/ranking/line_2026E.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/ranking/line_2026E.js'))
   script(src = '/components/datatables/media/js/jquery.dataTables.min.js')
   script(src = '/components/angular-datatables/demo/src/archives/dist/angular-datatables.min.js')
 
 block page_css
-  link(rel='stylesheet', href='/stylesheets/ranking.css?v=' + assetVersion)
+  link(rel='stylesheet', href=assetPath('/stylesheets/ranking.css'))
 
 block hero_breadcrumb
   a.breadcrumb-item(ng-click="go('/home')")

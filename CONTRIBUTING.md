@@ -48,7 +48,9 @@ Thank you for your interest in contributing to the RCJ Rescue CMS (Competition M
 
 ## Coding Standards
 
-### JavaScript/Node.js
+### TypeScript/Node.js
+- Use strict TypeScript in `src/` for application code, tests and build tooling. Run `npm run build`;
+  generated output in `dist/` and `.build/` is not committed. See [BUILD.md](BUILD.md).
 - Use ES6+ features where appropriate
 - Follow the existing code style in the project
 - Use 2 spaces for indentation
@@ -142,14 +144,12 @@ We use GitHub Issues for tracking bugs, enhancements, and feature requests:
    yarn install
    ```
 
-3. Set up environment variables:
-   ```bash
-   cp .env.example .env
-   # Edit .env with your specific configuration
-   ```
+3. Edit `process.env` for local configuration. Docker receives these settings at runtime using
+   Compose's `env_file`; the production image contains no local configuration values.
 
 4. Start the development server:
    ```bash
+   npm run bower:install
    npm run dev
    # or
    yarn dev
@@ -180,28 +180,35 @@ Without any mail server set, the mail pages still open, saying that mails cannot
 npm test
 ```
 
-The tests use Node.js's built-in test runner and do not need a running MongoDB or Redis: the integration tests start an in-memory MongoDB (`mongodb-memory-server`, downloaded on the first run). They also run on GitHub Actions for every push and pull request (`.github/workflows/test.yml`).
+The tests build first and use Node.js's built-in test runner against `.build/test-runtime/`, which
+contains the production artifacts and test fixtures. They do not need a running MongoDB or Redis:
+the integration tests start an in-memory MongoDB (`mongodb-memory-server`, downloaded on the first run).
+They also run on GitHub Actions for every push and pull request (`.github/workflows/test.yml`).
 
 | File | What it checks |
 |---|---|
-| `test/views.compile.test.js` | Every Pug template compiles, and every view passed to `res.render()` exists |
-| `test/assets.references.test.js` | Scripts, styles, images and modal templates referenced from pages exist in `public/` |
-| `test/rules.coverage.test.js` | Every rule in `leagues.json` has its pages and score calculator |
-| `test/client.syntax.test.js` | Client-side scripts in `public/javascripts` parse |
-| `test/i18n.test.js` | `en.json` and `ja.json` define the same keys |
-| `test/scoring.line.test.js`, `test/scoring.maze.test.js` | Score calculation for each rule set |
-| `test/service.test.js` | Public service map editors render, including the Simulation world editor kept on the 2025 rules |
-| `test/ssr.test.js` | Server-side map images still render |
-| `test/mazeLinear.test.js` | Linear / floating tiles and reachability in the Maze map editor (`mazeLinear.js`) |
-| `test/mazeFill.test.js` | Reachable tiles computed on the server when a Maze map is saved |
-| `test/pathFinder.test.js` | Line course numbering: tile order, intersections, checkpoints, evacuation zone, floors |
-| `test/models.integration.test.js` | Map validation on save and run initialisation from a map |
-| `test/api.integration.test.js` | The Line and Maze run APIs store the judge's input and score it with the league's rule |
-| `test/authLevels.test.js` | Access checks: competition levels and roles, who may see or judge a run |
-| `test/runs.lifecycle.integration.test.js` | Creating, viewing, adjusting and deleting runs through the APIs, with the login/admin guards |
-| `test/ranking.integration.test.js` | Line and Maze rankings: best-N runs, normalisation, score adjustments, tie-breaks, victim totals, disclosure |
-| `test/maps.integration.test.js` | Maximum score shown in the Line and Maze map editors |
-| `test/outputs.integration.test.js` | Score sheet and map image PDF/PNG generation |
+| `src/test/views.compile.test.ts` | Every Pug template compiles, and every view passed to `res.render()` exists |
+| `src/test/assets.references.test.ts` | Scripts, styles, images and modal templates referenced from pages exist in `public/` |
+| `src/test/rules.coverage.test.ts` | Every rule in `leagues.json` has its pages and score calculator |
+| `src/test/client.syntax.test.ts` | Built client scripts parse |
+| `src/test/i18n.test.ts` | `en.json` and `ja.json` define the same keys |
+| `src/test/scoring.line.test.ts`, `src/test/scoring.maze.test.ts` | Score calculation for each rule set |
+| `src/test/service.test.ts` | Public service map editors render, including the Simulation world editor kept on the 2025 rules |
+| `src/test/ssr.test.ts` | Server-side map images still render |
+| `src/test/mazeLinear.test.ts` | Linear / floating tiles and reachability in the Maze map editor (`mazeLinear.js`) |
+| `src/test/mazeFill.test.ts` | Reachable tiles computed on the server when a Maze map is saved |
+| `src/test/pathFinder.test.ts` | Line course numbering: tile order, intersections, checkpoints, evacuation zone, floors |
+| `src/test/models.integration.test.ts` | Map validation on save and run initialisation from a map |
+| `src/test/api.integration.test.ts` | The Line and Maze run APIs store the judge's input and score it with the league's rule |
+| `src/test/authLevels.test.ts` | Access checks: competition levels and roles, who may see or judge a run |
+| `src/test/runs.lifecycle.integration.test.ts` | Creating, viewing, adjusting and deleting runs through the APIs, with the login/admin guards |
+| `src/test/ranking.integration.test.ts` | Line and Maze rankings: best-N runs, normalisation, score adjustments, tie-breaks, victim totals, disclosure |
+| `src/test/maps.integration.test.ts` | Maximum score shown in the Line and Maze map editors |
+| `src/test/outputs.integration.test.ts` | Score sheet and map image PDF/PNG generation |
+
+All test sources and browser-test helpers live under `src/test/` and `src/e2e/`.
+`playwright.config.ts` is checked with `tsconfig.config.json`; edit these sources rather than the
+generated `.build/test-runtime/` files. Browser tests run with `npm run e2e` and require Redis.
 
 When you add a rule set (for example for a new season), add score calculation cases for it as well.
 

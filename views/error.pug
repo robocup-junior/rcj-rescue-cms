@@ -5,14 +5,12 @@ block vars
   - var ngAppDef = 'ErrorPage'
 
 append scripts
-  script.
-    var app = angular.module('ErrorPage', ['ngTouch', 'pascalprecht.translate', 'ngCookies', 'ngSanitize']);
-    app.controller("ErrorPageController", ['$scope', function ($scope) {}]);
-  script(src='/javascripts/translate_config.js?v=' + assetVersion)
+  script(src=assetPath("/javascripts/error.js"))
+  script(src=assetPath('/javascripts/translate_config.js'))
 
 append css
-  link(href="/stylesheets/fonts.css?v=" + assetVersion rel="stylesheet")
-  link(rel='stylesheet', href='/stylesheets/error_premium.css?v=' + assetVersion)
+  link(href=assetPath("/stylesheets/fonts.css") rel="stylesheet")
+  link(rel='stylesheet', href=assetPath('/stylesheets/error_premium.css'))
 
 block bread
   // Breadcrumbs removed as requested

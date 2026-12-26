@@ -7,10 +7,10 @@ html(ng-app="ddApp")
       var iframe = "#{iframe}"
 
     include ../includes/common_component
-    script(src="/javascripts/sign/line_2026.js?v=" + assetVersion)
-    script(src="/javascripts/translate_config.js?v=" + assetVersion)
-    link(href="/stylesheets/fredrik.css?v=" + assetVersion rel="stylesheet")
-    link(href="/stylesheets/line_view.css?v=" + assetVersion rel="stylesheet")
+    script(src=assetPath("/javascripts/sign/line_2026.js"))
+    script(src=assetPath("/javascripts/translate_config.js"))
+    link(href=assetPath("/stylesheets/fredrik.css") rel="stylesheet")
+    link(href=assetPath("/stylesheets/line_view.css") rel="stylesheet")
     meta(name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0")
 
   body.run-view.rv-is-loading(ng-controller="ddController")
@@ -61,25 +61,5 @@ html(ng-app="ddApp")
                 .rv-sign-title(translate='line.view.cref_sign')
                 img(ng-src='{{refas_sig}}', alt='')
     include ../includes/footer
-    script(src="/javascripts/line_view.js?v=" + assetVersion)
-    script.
-      // View page only: start with the map turned the way it is drawn largest (0° or 90°).
-      // The rotation is set directly, because tileRot() would also save it in the cookie
-      // that the judge and sign pages read.
-      angular.element(document).ready(function () {
-        var scope = angular.element(document.body).scope();
-        var stop = scope.$watchGroup(['width', 'length'], function (size) {
-          if (!size[0] || !size[1]) return;
-          stop();
-          var area = document.querySelector('.tilearea');
-          var areaWidth = area.clientWidth - parseFloat(getComputedStyle(area).paddingLeft) * 2;
-          // Same space as tile_size() in sign/line_2026.js
-          var areaHeight = window.innerHeight - 140;
-          function tileSize(cols, rows) {
-            return Math.min((areaWidth - 2 * cols) / cols, areaHeight / rows);
-          }
-          scope.sRotate = tileSize(scope.length, scope.width) > tileSize(scope.width, scope.length) ? 90 : 0;
-          rotate = scope.sRotate;
-          setTimeout(tile_size, 0);
-        });
-      });
+    script(src=assetPath("/javascripts/line_view.js"))
+    script(src=assetPath("/javascripts/view/line_rotation.js"))

@@ -13,34 +13,8 @@ append scripts
     var deadline = "#{deadline}"
     var editable = #{editable}
   script(src="/components/quill-dist/index.js?v=" + assetVersion)
-  script.
-    // Register custom Image blot to support style and width persistence
-    if (window.Quill) {
-      var ImageFormat = Quill.import('formats/image');
-      class CustomImage extends ImageFormat {
-        static formats(domNode) {
-          let formats = {};
-          if (domNode.hasAttribute('style')) formats.style = domNode.getAttribute('style');
-          if (domNode.hasAttribute('width')) formats.width = domNode.getAttribute('width');
-          if (domNode.hasAttribute('height')) formats.height = domNode.getAttribute('height');
-          return formats;
-        }
-
-        format(name, value) {
-          if (['style', 'width', 'height'].indexOf(name) > -1) {
-            if (value) {
-              this.domNode.setAttribute(name, value);
-            } else {
-              this.domNode.removeAttribute(name);
-            }
-          } else {
-            super.format(name, value);
-          }
-        }
-      }
-      Quill.register(CustomImage, true);
-    }
-  script(src="/javascripts/document/form.js?v=" + assetVersion)
+  script(src=assetPath("/javascripts/document/image_format.js"))
+  script(src=assetPath("/javascripts/document/form.js"))
   script(src='/components/ngQuill/src/ng-quill.js?v=' + assetVersion)
   script(src='/components/quill-image-resize-module/image-resize.min.js?v=' + assetVersion)
   script(src='/components/quill-image-drop-and-paste/dist/quill-image-drop-and-paste.min.js?v=' + assetVersion)

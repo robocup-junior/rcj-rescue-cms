@@ -7,14 +7,14 @@ html(ng-app="ddApp")
       var iframe = "#{iframe}"
 
     include ../includes/common_component
-    script(src="/javascripts/cognitive_target.js?v=" + assetVersion)
-    script(src="/javascripts/sign/maze_2026.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/cognitive_target.js"))
+    script(src=assetPath("/javascripts/sign/maze_2026.js"))
 
-    script(src="/javascripts/translate_config.js?v=" + assetVersion)
-    script(src="/javascripts/signature_pad.js?v=" + assetVersion)
-    link(href="/stylesheets/fredrik.css?v=" + assetVersion rel="stylesheet")
-    link(href="/stylesheets/maze.css?v=" + assetVersion rel="stylesheet")
-    link(href="/stylesheets/line_view.css?v=" + assetVersion rel="stylesheet")
+    script(src=assetPath("/javascripts/translate_config.js"))
+    script(src=assetPath("/javascripts/signature_pad.js"))
+    link(href=assetPath("/stylesheets/fredrik.css") rel="stylesheet")
+    link(href=assetPath("/stylesheets/maze.css") rel="stylesheet")
+    link(href=assetPath("/stylesheets/line_view.css") rel="stylesheet")
     meta(name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0")
 
   body.run-view.is-sign.rv-is-loading(ng-controller="ddController")
@@ -29,4 +29,4 @@ html(ng-app="ddApp")
       include ../view/common/maze_2026_summary
       +signForm
     include ../includes/footer
-    script(src="/javascripts/line_view.js?v=" + assetVersion)
+    script(src=assetPath("/javascripts/line_view.js"))

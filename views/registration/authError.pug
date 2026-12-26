@@ -7,7 +7,7 @@ block vars
 
 append scripts
   script(src='/components/angular-toastr/dist/angular-toastr.tpls.min.js?v=' + assetVersion)
-  script(src='/javascripts/registration/authError.js?v=' + assetVersion)
+  script(src=assetPath('/javascripts/registration/authError.js'))
 
 block hero_breadcrumb
   a.breadcrumb-item(ng-click="go('/home')")
